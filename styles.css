@@ -1,4 +1,4 @@
-/* spinner */
+
 .spinner {
     width: 40px;
     height: 40px;
@@ -14,7 +14,6 @@
     100% { transform: rotate(360deg); }
 }
 
-/* country card */
 .country-card {
     background: #f9f9f9;
     padding: 1.5rem;
@@ -24,7 +23,6 @@
     margin: 1rem auto;
 }
 
-/* border grid – using CSS Grid here */
 .border-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -33,9 +31,8 @@
     max-width: 600px;
 }
 
-/* error styling */
 .error {
-    color: #c00;              /* error colour */
+    color: #c00;              
     background: #fee;
     padding: 0.75rem;
     border: 1px solid #c00;
@@ -45,7 +42,6 @@
     max-width: 600px;
 }
 
-/* hidden state */
 .hidden {
     display: none;
 }

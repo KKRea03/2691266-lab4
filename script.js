@@ -5,7 +5,6 @@ const infoEl = document.getElementById('country-info');
 const bordersEl = document.getElementById('bordering-countries');
 const errorEl = document.getElementById('error-message');
 
-/* utility helpers */
 function showSpinner() {
     spinnerEl.classList.remove('hidden');
 }
@@ -30,7 +29,6 @@ function clearResults() {
 }
 
 /**
- * main search routine
  * @param {string} countryName
  */
 async function searchCountry(countryName) {
@@ -45,11 +43,11 @@ async function searchCountry(countryName) {
 
     try {
         const res = await fetch(
-            `https://restcountries.com/v3.1/name/${encodeURIComponent(countryName)}`
+            `https://restcountries.com/v3.1/name/${encodeURIComponent(countryName)}?fullText=true`
         );
 
         if (!res.ok) {
-            // 404 or other non‑2xx
+        
             throw new Error('Country not found');
         }
 
@@ -58,9 +56,8 @@ async function searchCountry(countryName) {
             throw new Error('Country not found');
         }
 
-        const country = data[0]; // take the first match
+        const country = data[0];
 
-        // build country info HTML
         const name = country.name?.common ?? 'Unknown';
         const capital = Array.isArray(country.capital) ? country.capital[0] : 'N/A';
         const population = typeof country.population === 'number'
@@ -78,9 +75,7 @@ async function searchCountry(countryName) {
             ${flagSrc ? `<img src="${flagSrc}" alt="${flagAlt}" width="150">` : ''}
         `;
 
-        // borders
         if (Array.isArray(country.borders) && country.borders.length > 0) {
-            // fetch neighbours in one request
             const codes = country.borders.join(',');
             const bordRes = await fetch(
                 `https://restcountries.com/v3.1/alpha?codes=${codes}`
@@ -115,7 +110,6 @@ async function searchCountry(countryName) {
     }
 }
 
-/* set up listeners */
 btnEl.addEventListener('click', () => {
     searchCountry(inputEl.value.trim());
 });
@@ -126,6 +120,5 @@ inputEl.addEventListener('keydown', e => {
     }
 });
 
-/* initialise state */
 hideSpinner();
 clearError();
